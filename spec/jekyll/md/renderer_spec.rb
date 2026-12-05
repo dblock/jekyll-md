@@ -12,7 +12,7 @@ describe Jekyll::Md::Renderer do
       expect(described_class.for('kramdown')).to be_a(Jekyll::Md::Renderers::Kramdown)
     end
 
-    it 'returns an HtmlToMarkdown renderer' do
+    it 'returns an HtmlToMarkdown renderer', skip: ('html-to-markdown is not installed' unless html_to_markdown_available?) do
       expect(described_class.for('html-to-markdown')).to be_a(Jekyll::Md::Renderers::HtmlToMarkdown)
     end
 
