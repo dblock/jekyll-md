@@ -28,6 +28,13 @@ RSpec.configure do |config|
   config.shared_context_metadata_behavior = :apply_to_host_groups
 end
 
+def html_to_markdown_available?
+  require 'html_to_markdown'
+  true
+rescue LoadError
+  false
+end
+
 def fixture_site_path
   File.expand_path('fixtures/site', __dir__)
 end
